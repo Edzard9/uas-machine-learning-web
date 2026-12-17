@@ -1,0 +1,4 @@
+algoritma,akurasi_testing,precision,recall,f1_score,akurasi_cv_5fold,waktu_komputasi_detik
+KNN,0.7833,0.779,0.7833,0.779,0.73,0.0062
+Naive Bayes,0.85,0.8583,0.85,0.852,0.74,0.0042
+Backpropagation,0.8167,0.819,0.8167,0.8176,0.7667,0.3582

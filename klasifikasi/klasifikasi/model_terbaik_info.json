@@ -1,0 +1,18 @@
+{
+  "algoritma": "Backpropagation",
+  "akurasi_testing": 0.8167,
+  "akurasi_cv_5fold": 0.7667,
+  "fitur": [
+    "kunjungan_per_tahun",
+    "waktu_tunggu_menit",
+    "biaya_layanan_ribu_rupiah",
+    "jarak_fasilitas_km",
+    "jenis_layanan_digunakan"
+  ],
+  "aturan_label": "Puas jika skor_kepuasan_1_5 >= 4, selain itu Tidak Puas",
+  "kelas": [
+    "Puas",
+    "Tidak Puas"
+  ],
+  "jumlah_data_latih_final": 300
+}
