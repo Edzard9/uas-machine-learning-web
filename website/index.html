@@ -1,0 +1,58 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAS Machine Learning Kelompok 6</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f7f8fa;color:#17202b}
+nav{position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:14px 28px;background:#fff;border-bottom:1px solid #e5e8ee;flex-wrap:wrap}
+nav b{margin-right:auto}nav button{border:0;background:none;padding:8px 16px;border-radius:999px;cursor:pointer;color:#5b6b7f;font-size:15px}
+nav button.aktif{background:#0b7285;color:#fff;font-weight:700}
+main{max-width:920px;margin:0 auto;padding:40px 24px}.page{display:none;background:#fff;border:1px solid #e5e8ee;border-radius:20px;padding:32px}
+.page.tampil{display:block}.tag{color:#0b7285;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:38px;margin:8px 0}h2{font-size:27px;margin:6px 0 12px}p{color:#5b6b7f;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:16px}td,th{padding:10px;border-bottom:1px solid #e5e8ee;text-align:left}
+.best{color:#0a7d4f;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px}
+.grid div{background:#f7f8fa;border:1px solid #e5e8ee;border-radius:16px;padding:20px}
+label{display:block;margin-top:12px;color:#5b6b7f;font-size:14px}input,select{width:100%;padding:11px;margin-top:4px;border-radius:10px;border:1px solid #d8dee8}
+button.utama{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;background:#0b7285;color:#fff;font-weight:800;cursor:pointer}
+.hasil{margin-top:16px;padding:16px;background:#e6f7ef;border-radius:12px;display:none}
+footer{text-align:center;color:#8a97a8;padding:24px}
+</style></head><body>
+<nav><b>UAS Machine Learning</b>
+<button class="aktif" onclick="buka('beranda',this)">Beranda</button>
+<button onclick="buka('klasifikasi',this)">Klasifikasi</button>
+<button onclick="buka('clustering',this)">Clustering</button>
+<button onclick="buka('prediksi',this)">Prediksi</button></nav>
+<main>
+<section class="page tampil" id="beranda"><div class="tag">Beranda, Kelompok 6</div><h1>Hasil Kerja Kelompok</h1>
+<p>Tony, Afandi, Risky, Kelas 3D, Universitas Nusantara PGRI. Website ini menampilkan dua pekerjaan Machine Learning kelompok kami, klasifikasi dan clustering, plus aplikasi prediksi kepuasan layanan.</p>
+<div class="grid"><div><b>Klasifikasi</b><p>Afandi dan Risky, data layanan, akurasi terbaik 81,7%</p></div>
+<div><b>Clustering</b><p>Tony, data pelanggan, 3 cluster terbaik</p></div>
+<div><b>Prediksi</b><p>Tony, coba model kepuasan layanan</p></div></div></section>
+<section class="page" id="klasifikasi"><div class="tag">Klasifikasi, Afandi dan Risky</div><h2>Kepuasan Layanan</h2>
+<p>Dataset layanan 300 baris, skor kepuasan dijadikan kelas Puas (skor 4 ke atas) dan Tidak Puas. Tiga algoritma dibandingkan akurasi dan waktu komputasinya.</p>
+<table><tr><th>Algoritma</th><th>Akurasi</th></tr><tr><td>KNN</td><td>76,7%</td></tr>
+<tr><td>Naive Bayes</td><td>68,3%</td></tr><tr><td>Backpropagation</td><td class="best">81,7%, terbaik</td></tr></table>
+<p>Model terbaik Backpropagation dipakai di menu Prediksi.</p></section>
+<section class="page" id="clustering"><div class="tag">Clustering, Tony</div><h2>Pengelompokan Pelanggan</h2>
+<p>Dataset pelanggan 300 baris tanpa label, K-Means dicoba dengan jumlah cluster 2, 3, dan 4.</p>
+<table><tr><th>Jumlah cluster</th><th>Silhouette</th><th>Anggota</th></tr>
+<tr><td>2</td><td>0,414</td><td>167, 133</td></tr>
+<tr><td>3</td><td class="best">0,427, terbaik</td><td>116, 123, 61</td></tr>
+<tr><td>4</td><td>0,296</td><td>116, 64, 61, 59</td></tr></table>
+<p>Tiga kelompok pelanggan: muda hemat, menengah, dan premium yang belanjanya paling besar dan paling lama jadi pelanggan.</p></section>
+<section class="page" id="prediksi"><div class="tag">Prediksi, Tony</div><h2>Coba Prediksi Kepuasan</h2>
+<label>Kunjungan per tahun<input id="kunjungan" type="number" value="6"></label>
+<label>Waktu tunggu (menit)<input id="tunggu" type="number" value="15"></label>
+<label>Biaya layanan (ribu rupiah)<input id="biaya" type="number" value="150"></label>
+<label>Jarak fasilitas (km)<input id="jarak" type="number" value="3"></label>
+<label>Jenis layanan<select id="jenis"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<button class="utama" onclick="prediksi()">Prediksi</button>
+<div class="hasil" id="hasil"></div>
+<p>Versi HTML ini contoh tampilannya, hasil prediksi asli dijalankan model Backpropagation di versi Flask.</p></section>
+</main><footer>Universitas Nusantara PGRI, Teknik Informatika, Kelompok 6</footer>
+<script>
+function buka(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('tampil'));
+document.getElementById(id).classList.add('tampil');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('aktif'));btn.classList.add('aktif');}
+function prediksi(){var h=document.getElementById('hasil');h.style.display='block';
+h.innerHTML='<b>Hasil: Puas</b>, contoh tampilan hasil prediksi.';}
+</script></body></html>
