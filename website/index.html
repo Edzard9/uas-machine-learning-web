@@ -24,14 +24,14 @@ footer{text-align:center;color:#8a97a8;padding:24px}
 <main>
 <section class="page tampil" id="beranda"><div class="tag">Beranda, Kelompok 6</div><h1>Hasil Kerja Kelompok</h1>
 <p>Tony, Afandi, Risky, Kelas 3D, Universitas Nusantara PGRI. Website ini menampilkan dua pekerjaan Machine Learning kelompok kami, klasifikasi dan clustering, plus aplikasi prediksi kepuasan layanan.</p>
-<div class="grid"><div><b>Klasifikasi</b><p>Afandi dan Risky, data layanan, akurasi terbaik 81,7%</p></div>
+<div class="grid"><div><b>Klasifikasi</b><p>Afandi, data layanan, model terbaik Backpropagation</p></div>
 <div><b>Clustering</b><p>Tony, data pelanggan, 3 cluster terbaik</p></div>
 <div><b>Prediksi</b><p>Tony, coba model kepuasan layanan</p></div></div></section>
 <section class="page" id="klasifikasi"><div class="tag">Klasifikasi, Afandi dan Risky</div><h2>Kepuasan Layanan</h2>
 <p>Dataset layanan 300 baris, skor kepuasan dijadikan kelas Puas (skor 4 ke atas) dan Tidak Puas. Tiga algoritma dibandingkan akurasi dan waktu komputasinya.</p>
-<table><tr><th>Algoritma</th><th>Akurasi</th></tr><tr><td>KNN</td><td>76,7%</td></tr>
-<tr><td>Naive Bayes</td><td>68,3%</td></tr><tr><td>Backpropagation</td><td class="best">81,7%, terbaik</td></tr></table>
-<p>Model terbaik Backpropagation dipakai di menu Prediksi.</p></section>
+<table><tr><th>Algoritma</th><th>Akurasi Testing</th><th>Akurasi CV 5-Fold</th><th>Waktu Komputasi</th></tr><tr><td>KNN</td><td>78,33%</td><td>73,00%</td><td>0,0062 detik</td></tr>
+<tr><td>Naive Bayes</td><td>85,00%</td><td>74,00%</td><td>0,0042 detik</td></tr><tr><td>Backpropagation</td><td>81,67%</td><td class="best">76,67%, terbaik</td><td>0,3582 detik</td></tr></table>
+<p>Model terbaik Backpropagation dipilih karena akurasi cross validation-nya paling tinggi dan paling stabil, dipakai di menu Prediksi.</p></section>
 <section class="page" id="clustering"><div class="tag">Clustering, Tony</div><h2>Pengelompokan Pelanggan</h2>
 <p>Dataset pelanggan 300 baris tanpa label, K-Means dicoba dengan jumlah cluster 2, 3, dan 4.</p>
 <table><tr><th>Jumlah cluster</th><th>Silhouette</th><th>Anggota</th></tr>
