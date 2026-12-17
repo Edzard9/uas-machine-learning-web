@@ -1,22 +1,19 @@
 # UAS Machine Learning Berbasis Web
 
-Kelompok 3 orang: Tony, Afandi, Risky.
+Kelompok 6, kelas 3D: Tony, Afandi, Risky.
 
-## Pembagian Tugas
-- Tony: clustering (K-Means cluster 2, 3, 4) dan aplikasi website
-- Afandi: klasifikasi (KNN, Naive Bayes, Backpropagation)
-- Risky: regresi (Regresi Linear)
+## Pekerjaan
+Klasifikasi wajib, pekerjaan kedua clustering. Dataset tidak sama dengan kelompok lain di kelas.
 
-## Dataset
-- Klasifikasi: dataset_kelulusan_mahasiswa.csv
-- Regresi: dataset_hasil_panen.csv
-- Clustering: dataset_pelanggan.csv
+- Klasifikasi: dataset_layanan.csv, skor kepuasan dijadikan kelas Puas dan Tidak Puas, tiga algoritma KNN, Naive Bayes, Backpropagation. Dikerjakan Afandi dan Risky.
+- Clustering: dataset_pelanggan.csv, K-Means cluster 2, 3, dan 4. Dikerjakan Tony.
+- Aplikasi website per menu clean white: Beranda, Klasifikasi, Clustering, Prediksi. Dikerjakan Tony.
+- Laporan kelompok ditulis bareng, portofolio individu tiap anggota.
 
 ## Struktur Folder
-- dataset/ tiga dataset yang dipakai
+- dataset/ dua dataset yang dipakai, layanan dan pelanggan
 - klasifikasi/ kode dan hasil tiga algoritma klasifikasi
-- regresi/ kode dan hasil eksperimen parameter regresi
 - clustering/ kode dan analisis K-Means
-- website/ aplikasi web dengan model terbaik
+- website/ aplikasi web per menu
 - laporan/ laporan kelompok
 - portofolio/ folder portofolio individu tiap anggota
